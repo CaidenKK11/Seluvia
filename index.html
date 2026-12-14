@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="/assets/favicon-x3t1N4Cd.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RootWord Bible — The Bible, Beautifully Reimagined</title>
+    <meta
+      name="description"
+      content="Seluvia is a new Bible experience for iPhone. Coming to the App Store December 15th."
+    />
+   
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    
+    <script type="module" crossorigin src="/assets/index-DvpZ8MiE.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-D2xq87Y6.css">
+  </head>
+  <body>
+    <div id="root"></div>
+		
+		<div id="live-banner"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const supabaseClient = supabase.createClient(
+    "https://vinyamszqxzcjcssjaac.supabase.co",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZpbnlhbXN6cXh6Y2pjc3NqYWFjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNjQ1MjIsImV4cCI6MjExMjg0MDUyMn0.1RXkU8irswyWceApsWKsR4Lu_611DwBUzPpzON4TFoQ"
+  );
+
+  async function loadBanner() {
+    const { data } = await supabaseClient
+      .from("site_config")
+      .select("value")
+      .eq("key", "banner")
+      .single();
+
+    if (data && data.value) {
+      document.getElementById("live-banner").textContent = data.value;
+    }
+  }
+  loadBanner();
+</script>
+  </body>
+</html>
